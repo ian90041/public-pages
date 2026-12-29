@@ -152,13 +152,12 @@
       gap: 6px;
       padding: 4px 12px;
       border-radius: 999px;
-      border: 1.5px solid var(--ink-dark);
+      border: 1px solid rgba(89, 58, 55, 0.28);
       background: var(--bg-sand);
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--ink-deep);
+      color: var(--ink-muted);
       white-space: nowrap;
-      box-shadow: 2px 2px 0 var(--ink-dark);
     }
 
     /* Bands */
@@ -227,30 +226,59 @@
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
-    .meta-pill {
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--ink-dark);
-      border-radius: 999px;
-      font-size: 0.875rem;
-      font-weight: 600;
+      gap: 10px 0;
+      padding-block: 14px;
+      border-top: 1px solid rgba(89, 58, 55, 0.16);
+      border-bottom: 1px solid rgba(89, 58, 55, 0.16);
+      margin-bottom: 24px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.92rem;
       color: var(--ink-dark);
-      box-shadow: var(--shadow-chip);
+      padding-right: 18px;
+      margin-right: 18px;
+      border-right: 1px solid rgba(89, 58, 55, 0.2);
     }
 
-    .meta-pill strong {
+    .meta-item:last-child {
+      padding-right: 0;
+      margin-right: 0;
+      border-right: none;
+    }
+
+    .meta-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       color: var(--ink-warm-readable);
-      font-weight: 800;
     }
 
-    /* Quick nav pills */
+    .meta-value {
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    /* Quick nav — unmistakably interactive tactile chips */
+    .quick-nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+    }
+
+    .quick-nav-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
     .quick-nav {
       display: flex;
       flex-wrap: wrap;
@@ -261,11 +289,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: var(--border-ink);
       background: var(--bg-card);
-      color: var(--ink-dark);
+      color: var(--ink-deep);
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 700;
@@ -273,10 +301,35 @@
       transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
     }
 
+    .quick-nav a .nav-arrow {
+      color: var(--ink-warm);
+      font-size: 0.85em;
+      line-height: 1;
+      transition: transform 0.14s ease;
+    }
+
     .quick-nav a:hover {
       background: var(--bg-sand);
       transform: translate(1px, 1px);
       box-shadow: 1px 1.5px 0 var(--ink-dark);
+    }
+
+    .quick-nav a:hover .nav-arrow {
+      transform: translateY(1.5px);
+    }
+
+    @media (max-width: 640px) {
+      .meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .meta-item {
+        padding-right: 0;
+        margin-right: 0;
+        border-right: none;
+      }
     }
 
     /* Summary Card */
@@ -779,19 +832,22 @@
         <h1>CM 諮詢 - Ryan <span class="hl nw">（2026/12/29）</span></h1>
         <p class="hero-lead">個人人像插畫品牌定位諮詢、現金流與斜槓職涯建議，以及第 4 屆插畫創業營報名評估。</p>
 
-        <div class="meta-row">
-          <span class="meta-pill"><strong>日期</strong> 2026 年 12 月 29 日</span>
-          <span class="meta-pill"><strong>參與者</strong> 伊恩（Ian）、Ariya、Ryan</span>
-          <span class="meta-pill"><strong>時長</strong> 約 2 小時 3 分鐘</span>
+        <div class="meta-row" aria-label="會議基本資訊">
+          <div class="meta-item"><span class="meta-label">日期</span><span class="meta-value">2026 年 12 月 29 日</span></div>
+          <div class="meta-item"><span class="meta-label">參與者</span><span class="meta-value">伊恩（Ian）、Ariya、Ryan</span></div>
+          <div class="meta-item"><span class="meta-label">時長</span><span class="meta-value">約 2 小時 3 分鐘</span></div>
         </div>
 
-        <nav class="quick-nav" aria-label="章節導覽">
-          <a href="#summary">整體概要</a>
-          <a href="#decisions">已確認決策</a>
-          <a href="#topics">討論重點與流程圖</a>
-          <a href="#actions">行動計畫</a>
-          <a href="#resources">補充資源</a>
-        </nav>
+        <div class="quick-nav-wrap">
+          <span class="quick-nav-label">章節跳轉</span>
+          <nav class="quick-nav" aria-label="章節導覽">
+            <a href="#summary">整體概要 <span class="nav-arrow" aria-hidden="true">↓</span></a>
+            <a href="#decisions">已確認決策 <span class="nav-arrow" aria-hidden="true">↓</span></a>
+            <a href="#topics">討論重點與流程圖 <span class="nav-arrow" aria-hidden="true">↓</span></a>
+            <a href="#actions">行動計畫 <span class="nav-arrow" aria-hidden="true">↓</span></a>
+            <a href="#resources">補充資源 <span class="nav-arrow" aria-hidden="true">↓</span></a>
+          </nav>
+        </div>
       </div>
     </section>
 
