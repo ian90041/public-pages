@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>禾興生鮮蔬果商行｜2026 Q2 暨全年度在地搜尋與轉化成效報告</title>
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F6F2;
+      --forest: #1F4E3D;
+      --forest-dark: #15382B;
+      --leaf: #4A8B6F;
+      --leaf-soft: #E6F0EA;
+      --amber: #D97706;
+      --amber-soft: #FEF3E2;
+      --ink: #1E2522;
+      --muted: #5B6661;
+      --line: #E2E7E3;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(31, 78, 61, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--forest) 0%, #275F4A 60%, #2F7056 100%);
+      color: #FFFFFF;
+      padding: 52px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4.2vw, 38px);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .hero p.subtitle {
+      margin: 0 0 24px;
+      font-size: clamp(15px, 2vw, 17px);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 720px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-meta span strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Main spacing */
+    main {
+      padding: 0 0 64px;
+    }
+
+    /* KPI Strip overlapping hero */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: -34px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-card.highlight {
+      border-top: 4px solid var(--amber);
+    }
+
+    .kpi-card.forest {
+      border-top: 4px solid var(--forest);
+    }
+
+    .kpi-card.leaf {
+      border-top: 4px solid var(--leaf);
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: clamp(26px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--forest-dark);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-value small {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+
+    .kpi-delta {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--leaf-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .kpi-delta.amber {
+      color: #9A4D00;
+      background: var(--amber-soft);
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    /* Notice strip */
+    .scope-note {
+      margin: 26px 0 0;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--leaf);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .scope-note strong {
+      color: var(--ink);
+    }
+
+    .scope-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 20px;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 24px);
+      color: var(--forest-dark);
+      text-wrap: balance;
+    }
+
+    .section-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--forest);
+      background: var(--leaf-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h3 {
+      margin: 26px 0 12px;
+      font-size: 16.5px;
+      color: var(--ink);
+    }
+
+    h3:first-of-type {
+      margin-top: 0;
+    }
+
+    /* Deliverables */
+    .deliverables {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .deliv-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .deliv-status {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      background: #FFFFFF;
+      border: 1px solid #C8D9CE;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .deliv-item h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--forest-dark);
+    }
+
+    .deliv-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* CSS Bar Chart for Quarters */
+    .chart-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .q-chart {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: end;
+      min-height: 210px;
+    }
+
+    .q-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-bars {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      padding-bottom: 2px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .bar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      width: 36px;
+      gap: 4px;
+    }
+
+    .bar-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .bar {
+      width: 100%;
+      border-radius: 6px 6px 2px 2px;
+      min-height: 10px;
+    }
+
+    .bar.imp {
+      background: #B9D4C5;
+    }
+
+    .bar.clk {
+      background: var(--forest);
+    }
+
+    .bar.clk.current {
+      background: var(--amber);
+    }
+
+    .bar.imp.current {
+      background: #F4C488;
+    }
+
+    .q-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .q-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--forest-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #FAFBF9;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--leaf-soft);
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    .pill.amber {
+      background: var(--amber-soft);
+      color: #9A4D00;
+    }
+
+    .pill.gray {
+      background: #EEF1EF;
+      color: var(--muted);
+    }
+
+    /* Two-column utility */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .mini-panel {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .mini-panel h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--forest-dark);
+    }
+
+    .mini-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .mini-panel li + li {
+      margin-top: 6px;
+    }
+
+    /* Horizontal Progress Meters */
+    .meter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      gap: 12px;
+    }
+
+    .meter-top strong {
+      color: var(--forest-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meter-track {
+      height: 10px;
+      background: #E6ECE8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--forest);
+    }
+
+    .meter-fill.leaf {
+      background: var(--leaf);
+    }
+
+    .meter-fill.amber {
+      background: var(--amber);
+    }
+
+    /* Callout */
+    .callout {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid #F3D4A6;
+      font-size: 13.5px;
+      color: #6B3B05;
+    }
+
+    .callout strong {
+      color: #4A2802;
+    }
+
+    /* Roadmap */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .roadmap-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .roadmap-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .roadmap-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--forest-dark);
+    }
+
+    .roadmap-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--forest-dark);
+    }
+
+    .nw {
+      white-space: nowrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .deliverables {
+        grid-template-columns: 1fr;
+      }
+
+      .two-col,
+      .roadmap-grid,
+      .scope-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 38px 0 56px;
+      }
+
+      section {
+        padding: 20px 16px;
+      }
+
+      .kpi-grid {
+        gap: 12px;
+      }
+
+      .kpi-card {
+        padding: 16px;
+      }
+
+      .q-chart {
+        gap: 10px;
+      }
+
+      .bar-wrap {
+        width: 26px;
+      }
+
+      .bar-val {
+        font-size: 10.5px;
+      }
+
+      .q-label {
+        font-size: 12px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+
+      section,
+      .kpi-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge">2026 年度行銷成效報告</div>
+      <h1>禾興生鮮蔬果商行<br>2026 Q2 暨全年度<span class="nw">在地搜尋</span>與<span class="nw">轉化成效報告</span></h1>
+      <p class="subtitle">完整彙整 Google 搜尋成效（GSC）、網站行為（GA4）與 Google 商家地圖（GBP）實測數據，檢視苗栗、頭份、竹南、新竹區域佈局成果與下一季成長重點。</p>
+      <div class="hero-meta">
+        <span><strong>合約期間：</strong>2026/07/01 – 2027/06/30</span>
+        <span><strong>本季區間：</strong>2026 Q2（10–12 月）</span>
+        <span><strong>官方網站：</strong>hershingfarm.com</span>
+        <span><strong>報告日期：</strong>2026/12/30</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card forest">
+        <div class="kpi-label">GSC 合約 Q2 自然點擊</div>
+        <div class="kpi-value">173<small>次</small></div>
+        <span class="kpi-delta">較上半年 +29.1% ～ +94.4%</span>
+        <div class="kpi-note">10/01–12/28 共 3,257 次曝光、CTR 5.31%；12 月日均曝光回升至 40.04（+16.2%）</div>
+      </div>
+
+      <div class="kpi-card leaf">
+        <div class="kpi-label">GA4 自然搜尋參與度</div>
+        <div class="kpi-value">62.71<small>%</small></div>
+        <span class="kpi-delta">較 5 月基準 +5.8 個百分點</span>
+        <div class="kpi-note">2026 全年自然搜尋 759 次工作階段（佔全站 49.4%）、平均停留 42.1 秒（+26.8%）</div>
+      </div>
+
+      <div class="kpi-card highlight">
+        <div class="kpi-label">AI 搜尋助理進流（GEO）</div>
+        <div class="kpi-value">20<small>次</small></div>
+        <span class="kpi-delta amber">參與度 45.0%｜停留 36.3 秒</span>
+        <div class="kpi-note">結構化內容與 FAQ 開始獲得 AI 搜尋引擎推薦並導流進站</div>
+      </div>
+
+      <div class="kpi-card forest">
+        <div class="kpi-label">GBP 商家檔案總瀏覽</div>
+        <div class="kpi-value">7,283<small>次</small></div>
+        <span class="kpi-delta">923 次高意向互動（12.7%）</span>
+        <div class="kpi-note">2026/01/01–12/27 累計；行動裝置佔 84.2%，路線規劃 737 次、來電 138 次</div>
+      </div>
+    </div>
+
+    <!-- Data Scope Note -->
+    <div class="scope-note">
+      <strong>資料區間說明（各來源嚴格區分、不混用）：</strong>
+      <ul class="scope-list">
+        <li><strong>GSC 季度趨勢：</strong>可拆分合約 Q2（2026/10/01–12/28）vs Q1（07/01–09/30）與上半年</li>
+        <li><strong>GSC 關鍵字／熱門頁／裝置：</strong>前 12 個月累計（2025/12/29–2026/12/28）</li>
+        <li><strong>GSC 網頁索引（Coverage）：</strong>2026/10/01–12/25（86 天）</li>
+        <li><strong>GA4 與 GBP：</strong>2026 全年累計（GA4 至 12/30；GBP 至 12/27）</li>
+      </ul>
+    </div>
+
+    <!-- Deliverables -->
+    <section>
+      <div class="section-head">
+        <h2>本季合約交付項目完成一覽</h2>
+        <span class="section-tag">2026 Q2（10–12 月）</span>
+      </div>
+      <div class="deliverables">
+        <div class="deliv-item">
+          <span class="deliv-status">✓ 達標（Q2 共 6 篇）</span>
+          <h4>Google 商家地圖動態貼文</h4>
+          <p>10 月 2 篇、11 月 2 篇已發布；12 月 2 篇（年末尾牙旺季備料、冬季當季蔬果採購）已完成定稿準備上架。</p>
+        </div>
+        <div class="deliv-item">
+          <span class="deliv-status">✓ 已定稿（1 篇）</span>
+          <h4>Q2 精準 B2B SEO／GEO 文章</h4>
+          <p>《新竹、竹南餐廳尾牙與年節旺季備料指南》（約 3,290 字），採 AI 搜尋友善架構，鎖定竹南與新竹餐廳採購痛點。</p>
+        </div>
+        <div class="deliv-item">
+          <span class="deliv-status">✓ 已完成（本報告）</span>
+          <h4>Q2 暨全年度數據成效簡報</h4>
+          <p>完整整合 GSC、GA4、GBP 三方實測數據，提出關鍵字機會點與 2027 Q1 執行方向。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: GSC -->
+    <section>
+      <div class="section-head">
+        <h2>1. Google 搜尋能見度（GSC）</h2>
+        <span class="section-tag">前 12 個月：634 點擊｜12,083 曝光</span>
+      </div>
+
+      <h3>季度成長趨勢（2026 Q1 – 合約 Q2）</h3>
+      <div class="chart-box">
+        <div class="chart-legend">
+          <span><i class="legend-dot" style="background:#B9D4C5"></i>總曝光次數</span>
+          <span><i class="legend-dot" style="background:#1F4E3D"></i>總點擊次數</span>
+          <span><i class="legend-dot" style="background:#D97706"></i>本季合約 Q2（10/01–12/28）</span>
+        </div>
+        <div class="q-chart">
+          <div class="q-col">
+            <div class="q-bars">
+              <div class="bar-wrap">
+                <span class="bar-val">1,875</span>
+                <div class="bar imp" style="height:48%"></div>
+              </div>
+              <div class="bar-wrap">
+                <span class="bar-val">89</span>
+                <div class="bar clk" style="height:39%"></div>
+              </div>
+            </div>
+            <div class="q-label">01–03 月<span class="q-sub">CTR 4.75%</span></div>
+          </div>
+
+          <div class="q-col">
+            <div class="q-bars">
+              <div class="bar-wrap">
+                <span class="bar-val">2,992</span>
+                <div class="bar imp" style="height:77%"></div>
+              </div>
+              <div class="bar-wrap">
+                <span class="bar-val">134</span>
+                <div class="bar clk" style="height:58%"></div>
+              </div>
+            </div>
+            <div class="q-label">04–06 月<span class="q-sub">CTR 4.48%</span></div>
+          </div>
+
+          <div class="q-col">
+            <div class="q-bars">
+              <div class="bar-wrap">
+                <span class="bar-val">3,910</span>
+                <div class="bar imp" style="height:100%"></div>
+              </div>
+              <div class="bar-wrap">
+                <span class="bar-val">231</span>
+                <div class="bar clk" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="q-label">合約 Q1（07–09）<span class="q-sub">CTR 5.91%</span></div>
+          </div>
+
+          <div class="q-col">
+            <div class="q-bars">
+              <div class="bar-wrap">
+                <span class="bar-val">3,257</span>
+                <div class="bar imp current" style="height:83%"></div>
+              </div>
+              <div class="bar-wrap">
+                <span class="bar-val">173</span>
+                <div class="bar clk current" style="height:75%"></div>
+              </div>
+            </div>
+            <div class="q-label">合約 Q2（10–12）<span class="q-sub">CTR 5.31%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="mini-panel">
+          <h4>合約 Q2 各月曝光回溫（10/01–12/28）</h4>
+          <ul>
+            <li><strong>10 月（31 天）：</strong>61 點擊｜1,068 曝光（日均 34.45）｜CTR 5.71%</li>
+            <li><strong>11 月（30 天）：</strong>61 點擊｜1,068 曝光（日均 35.60）｜CTR 5.71%</li>
+            <li><strong>12 月（至 12/28）：</strong>51 點擊｜1,121 曝光（日均 <strong>40.04，+16.2%</strong>）｜CTR 4.55%</li>
+          </ul>
+        </div>
+        <div class="mini-panel">
+          <h4>搜尋裝置與索引健康度</h4>
+          <ul>
+            <li><strong>行動裝置為主力：</strong>佔 <strong>74.6% 點擊</strong>（473 次）、74.0% 曝光；桌機佔 24.6%</li>
+            <li><strong>有效索引穩定 20 頁：</strong>10/04–12/25 未見波動（12/08 創單日最高 68 次曝光）</li>
+            <li><strong>未建立索引 12 頁：</strong>已檢索尚未索引 6、noindex 4、404 頁面 2（非重大問題 0 筆）</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>核心在地關鍵字表現（前 12 個月累計）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>關鍵字</th>
+              <th class="num">2026/05 基準</th>
+              <th class="num">曝光</th>
+              <th class="num">點擊</th>
+              <th class="num">平均排名</th>
+              <th>判讀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>禾興生鮮蔬果商行</strong></td>
+              <td class="num">—</td>
+              <td class="num">235</td>
+              <td class="num">88</td>
+              <td class="num"><strong>1.09</strong></td>
+              <td><span class="pill">品牌穩居第 1</span></td>
+            </tr>
+            <tr>
+              <td>禾興農產行</td>
+              <td class="num">—</td>
+              <td class="num">316</td>
+              <td class="num">47</td>
+              <td class="num">1.62</td>
+              <td><span class="pill">舊稱持續帶流</span></td>
+            </tr>
+            <tr>
+              <td>苗栗水果行推薦</td>
+              <td class="num">1.94</td>
+              <td class="num">46</td>
+              <td class="num">3</td>
+              <td class="num">2.91</td>
+              <td><span class="pill">穩居前 3</span></td>
+            </tr>
+            <tr>
+              <td>蔬菜批發配送</td>
+              <td class="num">—</td>
+              <td class="num">5</td>
+              <td class="num">2</td>
+              <td class="num">2.20</td>
+              <td><span class="pill">CTR 40% 高意圖</span></td>
+            </tr>
+            <tr>
+              <td>苗栗果菜批發市場</td>
+              <td class="num">—</td>
+              <td class="num">22</td>
+              <td class="num">1</td>
+              <td class="num">1.32</td>
+              <td><span class="pill">前 2 名</span></td>
+            </tr>
+            <tr>
+              <td>水果批發</td>
+              <td class="num">—</td>
+              <td class="num">18</td>
+              <td class="num">1</td>
+              <td class="num">1.67</td>
+              <td><span class="pill">前 2 名</span></td>
+            </tr>
+            <tr>
+              <td><strong>蔬菜批發供應商</strong></td>
+              <td class="num">16.3</td>
+              <td class="num">12</td>
+              <td class="num">0</td>
+              <td class="num"><strong>5.50</strong></td>
+              <td><span class="pill amber">大幅前進 10.8 名</span></td>
+            </tr>
+            <tr>
+              <td>苗栗水果</td>
+              <td class="num">2.39</td>
+              <td class="num">338</td>
+              <td class="num">0</td>
+              <td class="num">2.44</td>
+              <td><span class="pill amber">高曝光待提 CTR</span></td>
+            </tr>
+            <tr>
+              <td>竹南南北雜貨</td>
+              <td class="num">—</td>
+              <td class="num">29</td>
+              <td class="num">0</td>
+              <td class="num">7.24</td>
+              <td><span class="pill gray">竹南機會詞</span></td>
+            </tr>
+            <tr>
+              <td>竹科團膳</td>
+              <td class="num">—</td>
+              <td class="num">21</td>
+              <td class="num">0</td>
+              <td class="num">5.86</td>
+              <td><span class="pill">園區首頁 B2B</span></td>
+            </tr>
+            <tr>
+              <td>新竹團膳</td>
+              <td class="num">—</td>
+              <td class="num">22</td>
+              <td class="num">0</td>
+              <td class="num">11.55</td>
+              <td><span class="pill amber">第二頁待推首頁</span></td>
+            </tr>
+            <tr>
+              <td>頭份 外送 買菜</td>
+              <td class="num">—</td>
+              <td class="num">18</td>
+              <td class="num">0</td>
+              <td class="num">1.33</td>
+              <td><span class="pill">頭份前 2 名</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>熱門搜尋頁面 Top 5（前 12 個月累計）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>頁面</th>
+              <th class="num">點擊</th>
+              <th class="num">曝光</th>
+              <th class="num">CTR</th>
+              <th class="num">平均排名</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>首頁</strong>（<code>/</code>）</td>
+              <td class="num"><strong>461</strong></td>
+              <td class="num">9,235</td>
+              <td class="num">4.99%</td>
+              <td class="num">3.94</td>
+            </tr>
+            <tr>
+              <td><strong>頭份、竹南餐廳食材配送</strong>（<code>/toufen-zhunan-food-delivery/</code>）</td>
+              <td class="num"><strong>77</strong></td>
+              <td class="num">1,241</td>
+              <td class="num">6.20%</td>
+              <td class="num">7.12</td>
+            </tr>
+            <tr>
+              <td>部落格列表（<code>/blog/</code>）</td>
+              <td class="num">23</td>
+              <td class="num">1,073</td>
+              <td class="num">2.14%</td>
+              <td class="num">6.18</td>
+            </tr>
+            <tr>
+              <td>竹科團膳與餐廳（<code>/hsinchu-catering-food-demand/</code>）</td>
+              <td class="num">18</td>
+              <td class="num">801</td>
+              <td class="num">2.25%</td>
+              <td class="num">8.31</td>
+            </tr>
+            <tr>
+              <td>服務介紹（<code>/service/</code>）／一週採購模板（<code>/restaurant-procurement-template/</code>）</td>
+              <td class="num">各 18</td>
+              <td class="num">659 / 388</td>
+              <td class="num">2.73% / 4.64%</td>
+              <td class="num">3.78 / 9.03</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: GA4 -->
+    <section>
+      <div class="section-head">
+        <h2>2. 網站內容深度參與（GA4）</h2>
+        <span class="section-tag">2026/01/01 – 12/30｜1,537 工作階段</span>
+      </div>
+
+      <h3>全站流量管道總覽（活躍使用者 1,308 人｜總瀏覽 2,600 次）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>流量管道</th>
+              <th class="num">工作階段（佔比）</th>
+              <th class="num">互動工作階段</th>
+              <th class="num">參與度</th>
+              <th class="num">平均參與時間</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Organic Search（自然搜尋）</strong></td>
+              <td class="num"><strong>759（49.4%）</strong></td>
+              <td class="num">476</td>
+              <td class="num"><strong>62.71%</strong></td>
+              <td class="num"><strong>42.1 秒</strong></td>
+            </tr>
+            <tr>
+              <td>Direct（直接流量）</td>
+              <td class="num">731（47.6%）</td>
+              <td class="num">106</td>
+              <td class="num">14.50%</td>
+              <td class="num">6.0 秒</td>
+            </tr>
+            <tr>
+              <td><strong>AI Assistant（AI 搜尋助理）</strong></td>
+              <td class="num"><strong>20（1.3%）</strong></td>
+              <td class="num">9</td>
+              <td class="num"><strong>45.00%</strong></td>
+              <td class="num"><strong>36.3 秒</strong></td>
+            </tr>
+            <tr>
+              <td>Referral（推薦連結）</td>
+              <td class="num">13（0.8%）</td>
+              <td class="num">5</td>
+              <td class="num">38.46%</td>
+              <td class="num">8.8 秒</td>
+            </tr>
+            <tr>
+              <td>Unassigned（未歸因）</td>
+              <td class="num">14（0.9%）</td>
+              <td class="num">0</td>
+              <td class="num">0.00%</td>
+              <td class="num">4.1 秒</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div class="mini-panel">
+          <h4>熱門核心頁面 Top 5</h4>
+          <ul>
+            <li><strong>首頁</strong>（<code>/</code>）：1,193 瀏覽｜916 人</li>
+            <li><strong>服務介紹</strong>（<code>/service/</code>）：446 瀏覽｜264 人</li>
+            <li><strong>聯絡我們</strong>（<code>/contact/</code>）：<strong>256 瀏覽｜168 人</strong></li>
+            <li><strong>關於我們</strong>（<code>/about/</code>）：169 瀏覽｜130 人</li>
+            <li><strong>部落格</strong>（<code>/blog/</code>）：146 瀏覽｜124 人</li>
+          </ul>
+        </div>
+        <div class="mini-panel">
+          <h4>深度閱讀亮點文章</h4>
+          <ul>
+            <li><strong>頭份、竹南餐廳食材配送：</strong>91 瀏覽（人均 33.0 秒）</li>
+            <li><strong>新竹竹南配送成本專文：</strong>人均停留 <strong>207.7 秒（近 3.5 分鐘）</strong></li>
+            <li><strong>新竹苗栗批發配送：</strong>人均停留 <strong>83.4 秒</strong></li>
+            <li><strong>苗栗批發常見問題 FAQ：</strong>人均停留 <strong>55.5 秒</strong></li>
+            <li><strong>一週採購模板：</strong>28 瀏覽（人均 <strong>38.1 秒</strong>）</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>關鍵互動與聯絡事件</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>事件名稱</th>
+              <th class="num">事件計數</th>
+              <th class="num">觸發人數</th>
+              <th>商業意義</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>scroll</code>（捲動閱讀）</td>
+              <td class="num">684</td>
+              <td class="num">428</td>
+              <td>訪客確實滑讀文章內容</td>
+            </tr>
+            <tr>
+              <td><code>click</code>（外部連結點擊）</td>
+              <td class="num"><strong>94</strong></td>
+              <td class="num"><strong>69</strong></td>
+              <td>含連往 LINE／地圖等離站點擊</td>
+            </tr>
+            <tr>
+              <td><code>contact_link_click</code>（自訂聯絡事件）</td>
+              <td class="num"><strong>9</strong></td>
+              <td class="num"><strong>9</strong></td>
+              <td>明確聯絡按鈕點擊（下季盤點是否漏綁部分按鈕）</td>
+            </tr>
+            <tr>
+              <td><code>read_article</code>（深度閱讀）</td>
+              <td class="num">5</td>
+              <td class="num">3</td>
+              <td>自訂文章閱讀完成事件</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: GBP -->
+    <section>
+      <div class="section-head">
+        <h2>3. Google 商家地圖（GBP）營運成果</h2>
+        <span class="section-tag">2026/01/01 – 12/27 全年累計</span>
+      </div>
+
+      <div class="two-col">
+        <div class="mini-panel">
+          <h4>商家檔案瀏覽來源（共 7,283 次）</h4>
+          <div class="meter-list">
+            <div class="meter-row">
+              <div class="meter-top">
+                <span>Google 搜尋（行動 3,433 ＋ 桌機 805）</span>
+                <strong>4,238（58.2%）</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill" style="width:58.2%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-top">
+                <span>Google 地圖（行動 2,699 ＋ 桌機 346）</span>
+                <strong>3,045（41.8%）</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill leaf" style="width:41.8%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-top">
+                <span>行動裝置總佔比（6,132 ÷ 7,283）</span>
+                <strong>84.2%</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill amber" style="width:84.2%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-panel">
+          <h4>高意向互動動作（共 923 次｜轉換率 12.7%）</h4>
+          <div class="meter-list">
+            <div class="meter-row">
+              <div class="meter-top">
+                <span>路線規劃（Directions）</span>
+                <strong>737（79.8%）</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill" style="width:79.8%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-top">
+                <span>撥打電話（Calls）</span>
+                <strong>138（15.0%）</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill amber" style="width:15%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-top">
+                <span>網站點擊（Website clicks）</span>
+                <strong>48（5.2%）</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill leaf" style="width:5.2%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>地圖經營洞察：</strong>路線規劃與來電合計佔總互動 <strong>94.8%</strong>，顯示禾興在地門店與電話詢價需求非常扎實；接下來可持續透過每月 2 篇 GBP 貼文掛載官網文章與加 LINE 導流，把地圖流量進一步轉成穩定的 B2B 餐廳合作洽詢。
+      </div>
+    </section>
+
+    <!-- Section 4: Roadmap -->
+    <section>
+      <div class="section-head">
+        <h2>4. 下一季優化藍圖（2027 Q1｜1–3 月）</h2>
+        <span class="section-tag">持續放大 B2B 詢價</span>
+      </div>
+      <div class="roadmap-grid">
+        <div class="roadmap-card">
+          <div class="roadmap-num">1</div>
+          <h4>拉升「高曝光低點擊」詞 CTR</h4>
+          <p>針對 <code>苗栗水果</code>（338 曝光／排名 2.44）、<code>/contact/</code>（713 曝光）與 <code>/hsinchu-catering-food-demand/</code>（801 曝光）優化 Meta 標題與摘要，提升行動搜尋點擊率。</p>
+        </div>
+        <div class="roadmap-card">
+          <div class="roadmap-num">2</div>
+          <h4>推動第二頁 B2B 詞攻入首頁</h4>
+          <p>鎖定 <code>新竹團膳</code>（11.55）、<code>頭份水果行</code>（12.86）與 <code>餐廳食材供應商</code>（19.0），透過新文內連將權重集中到核心區域服務頁。</p>
+        </div>
+        <div class="roadmap-card">
+          <div class="roadmap-num">3</div>
+          <h4>補齊 GA4 詢價按鈕追蹤</h4>
+          <p>檢查首頁、文章底部與手機版浮動 LINE／電話按鈕的事件綁定（目前 <code>contact_link_click</code> 僅 9 次，但外連點擊達 94 次），讓未來詢價成效更透明。</p>
+        </div>
+        <div class="roadmap-card">
+          <div class="roadmap-num">4</div>
+          <h4>持續佈局 GEO 與檢視 404 頁面</h4>
+          <p>延續「直球回答＋表格＋FAQ」寫法放大 AI Assistant 進流，並順手排查 GSC 列出的 2 筆 404 頁面與 6 筆已檢索未收錄頁。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>報告製作：伊恩網站</strong>｜資料來源：Google Search Console、Google Analytics 4、Google 商家檔案（GBP）<br>
+      禾興生鮮蔬果商行專屬成效簡報（本頁已設定禁止搜尋引擎收錄）
+    </div>
+  </footer>
+
+</body>
+</html>
